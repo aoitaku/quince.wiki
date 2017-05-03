@@ -1,6 +1,6 @@
 # Canvas Sample
 
-```ts
+```component.ts
 import quiness, { IComponent } from 'quiness'
 
 export default class Component extends quiness.Component implements IComponent {
@@ -19,6 +19,21 @@ export default class Component extends quiness.Component implements IComponent {
     context.lineTo(this.x, this.y + this.height)
     context.closePath()
     context.stroke()
+  }
+}
+```
+
+```container.ts
+import quiness from 'quiness'
+import Component from './component'
+
+export default class Container extends quiness.Container(Component) {
+  public readonly components: Component[] = []
+  public draw (context: CanvasRenderingContext2D) {
+    super.draw(context)
+    if (this.visible) {
+      this.components.forEach((component: Container | Component) => component.draw(context))
+    }
   }
 }
 ```
