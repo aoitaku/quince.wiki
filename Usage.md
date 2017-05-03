@@ -36,3 +36,17 @@ export default class Container extends quiness.Container(Component) {
   }
 }
 ```
+
+```container-box.ts
+import quiness from 'quiness'
+import Container from './container'
+
+export default class ContainerBox extends quiness.Layouter(Container) {
+  constructor (id: string) {
+    super(id)
+    this.style.layout = 'verticalBox'
+    this.style.alignItems = 'top'
+    this.style.justifyContent = 'left'
+  }
+}
+```
