@@ -1,9 +1,9 @@
 # Canvas Sample
 
 ```component.ts
-import quiness, { IComponent } from 'quiness'
+import quiness from 'quiness'
 
-export default class Component extends quiness.Component implements IComponent {
+export default class Component extends quiness.Component {
   public draw (context: CanvasRenderingContext2D) {
     if (this.visible) {
       this.drawBorder(context)
